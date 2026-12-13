@@ -443,7 +443,7 @@
     "importTakeout": "Importēt no YouTube Takeout",
     "exportLabel": "Eksportēt grāmatzīmes uz CSV failu",
     "importSettings": "Importēt iestatījumus",
-    "importSettingsDescription": "Atjaunot iestatījumus no NouTube iestatījumu faila",
+    "importSettingsDescription": "Atjaunot iestatījumus no NoTube iestatījumu faila",
     "importSettingsConfirm": "Tas aizstās jūsu pašreizējos iestatījumus, bloķēšanas sarakstu, lietotāja stilus un pielāgotos skriptus. Vai turpināt?",
     "importSettingsWithScriptsConfirm": "Šis fails satur {{count}} iespējotu(-us) pielāgotu(-us) skriptu(-us), kas var izpildīt kodu pakalpojumā YouTube. Turpiniet tikai tad, ja uzticaties šim failam. Jūsu pašreizējie iestatījumi, bloķēšanas saraksts, lietotāja stili un pielāgotie skripti tiks aizstāti.",
     "importSettingsDone": "Importēts: {{sections}}",
@@ -456,11 +456,11 @@
     "cookieFaq": "Kā ievadīt sīkfailus",
     "injectCookieAction": "Ievadīt sīkfailu",
     "groupYouTube": "YouTube",
-    "groupNouTube": "NouTube",
+    "groupNouTube": "NoTube",
     "preferencesComments": "Komentāri",
     "sidebar": "Sānjosla",
     "preferencesYouTubeHint": "YouTube preferences",
-    "preferencesNouTubeHint": "NouTube preferences"
+    "preferencesNouTubeHint": "NoTube preferences"
   },
   "native": {
     "format_bestQuality": "Labākā kvalitāte",

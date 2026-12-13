@@ -444,7 +444,7 @@
     "importTakeout": "Import von YouTube takeout",
     "exportLabel": "Lesezeichen als CSV-Datei exportieren",
     "importSettings": "Einstellungen importieren",
-    "importSettingsDescription": "Einstellungen aus einer NouTube-Einstellungsdatei wiederherstellen",
+    "importSettingsDescription": "Einstellungen aus einer NoTube-Einstellungsdatei wiederherstellen",
     "importSettingsConfirm": "Dies ersetzt Ihre aktuellen Einstellungen, die Blockliste, Benutzerstile und benutzerdefinierten Skripte. Fortfahren?",
     "importSettingsWithScriptsConfirm": "Diese Datei enthält {{count}} aktivierte(s) benutzerdefinierte(s) Skript(e), die Code in YouTube ausführen können. Fahren Sie nur fort, wenn Sie der Datei vertrauen. Ihre aktuellen Einstellungen, die Blockliste, Benutzerstile und benutzerdefinierten Skripte werden ersetzt.",
     "importSettingsDone": "Importiert: {{sections}}",
@@ -457,11 +457,11 @@
     "cookieFaq": "So injizieren Sie Cookies",
     "injectCookieAction": "Cookie injizieren",
     "groupYouTube": "YouTube",
-    "groupNouTube": "NouTube",
+    "groupNouTube": "NoTube",
     "preferencesComments": "Kommentare",
     "sidebar": "Seitenleiste",
     "preferencesYouTubeHint": "YouTube-Voreinstellungen",
-    "preferencesNouTubeHint": "NouTube-Voreinstellungen",
+    "preferencesNouTubeHint": "NoTube-Voreinstellungen",
     "general": "Allgemein"
   },
   "native": {

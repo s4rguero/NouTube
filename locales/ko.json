@@ -443,7 +443,7 @@
     "importTakeout": "YouTube Takeout에서 가져오기",
     "exportLabel": "북마크를 CSV 파일로 내보내기",
     "importSettings": "설정 가져오기",
-    "importSettingsDescription": "NouTube 설정 파일에서 설정 복원",
+    "importSettingsDescription": "NoTube 설정 파일에서 설정 복원",
     "importSettingsConfirm": "현재 설정, 차단 목록, 사용자 스타일 및 사용자 지정 스크립트를 대체합니다. 계속하시겠습니까?",
     "importSettingsWithScriptsConfirm": "이 파일에는 YouTube 내에서 코드를 실행할 수 있는 활성화된 사용자 지정 스크립트 {{count}}개가 포함되어 있습니다. 신뢰할 수 있는 파일인 경우에만 계속하세요. 현재 설정, 차단 목록, 사용자 스타일 및 사용자 지정 스크립트가 대체됩니다.",
     "importSettingsDone": "가져오기 완료: {{sections}}",
@@ -456,11 +456,11 @@
     "cookieFaq": "쿠키 주입 방법",
     "injectCookieAction": "쿠키 주입",
     "groupYouTube": "YouTube",
-    "groupNouTube": "NouTube",
+    "groupNouTube": "NoTube",
     "preferencesComments": "댓글",
     "sidebar": "사이드바",
     "preferencesYouTubeHint": "YouTube 환경설정",
-    "preferencesNouTubeHint": "NouTube 환경설정"
+    "preferencesNouTubeHint": "NoTube 환경설정"
   },
   "native": {
     "format_bestQuality": "최고 화질",

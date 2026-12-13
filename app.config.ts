@@ -17,7 +17,7 @@ const intentFilters = [
 
 module.exports = ({ config }: { config: ExpoConfig }) => {
   return {
-    name: 'NouTube',
+    name: 'NoTube',
     slug: 'noutube',
     version,
     icon: './assets/images/icon.png',
@@ -49,7 +49,7 @@ module.exports = ({ config }: { config: ExpoConfig }) => {
         backgroundColor: '#ffffff',
       },
       predictiveBackGestureEnabled: false,
-      package: 'jp.nonbili.noutube',
+      package: 'com.sarguero.notube',
       intentFilters,
     },
     web: {

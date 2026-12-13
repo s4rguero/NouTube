@@ -443,7 +443,7 @@
     "importTakeout": "Importar desde YouTube takeout",
     "exportLabel": "Exportar marcadores a un ficheiro CSV",
     "importSettings": "Importar configuración",
-    "importSettingsDescription": "Restaurar a configuración dende un ficheiro de configuración de NouTube",
+    "importSettingsDescription": "Restaurar a configuración dende un ficheiro de configuración de NoTube",
     "importSettingsConfirm": "Isto substitúe a túa configuración actual, a lista de bloqueos, os estilos de usuario e os scripts personalizados. Continuar?",
     "importSettingsWithScriptsConfirm": "Este ficheiro contén {{count}} script(s) personalizado(s) activado(s), que poden executar código dentro de YouTube. Continúa só se confías no ficheiro. A túa configuración actual, a lista de bloqueo, os estilos de usuario e os scripts personalizados serán substituídos.",
     "importSettingsDone": "Importados: {{sections}}",
@@ -456,11 +456,11 @@
     "cookieFaq": "Como inxectar cookies",
     "injectCookieAction": "Inxectar cookie",
     "groupYouTube": "YouTube",
-    "groupNouTube": "NouTube",
+    "groupNouTube": "NoTube",
     "preferencesComments": "Comentarios",
     "sidebar": "Barra lateral",
     "preferencesYouTubeHint": "Preferencias de YouTube",
-    "preferencesNouTubeHint": "Preferencias de Noutube"
+    "preferencesNouTubeHint": "Preferencias de NoTube"
   },
   "native": {
     "format_bestQuality": "Mellor calidade",

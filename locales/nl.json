@@ -443,7 +443,7 @@
     "importTakeout": "Importeren uit YouTube Takeout",
     "exportLabel": "Bladwijzers exporteren naar een CSV-bestand",
     "importSettings": "Instellingen importeren",
-    "importSettingsDescription": "Instellingen herstellen vanuit een NouTube-instellingenbestand",
+    "importSettingsDescription": "Instellingen herstellen vanuit een NoTube-instellingenbestand",
     "importSettingsConfirm": "Dit vervangt je huidige instellingen, blokkeerlijst, gebruikersstijlen en aangepaste scripts. Doorgaan?",
     "importSettingsWithScriptsConfirm": "Dit bestand bevat {{count}} ingeschakelde aangepaste script(s) die code kunnen uitvoeren binnen YouTube. Ga alleen door als je het bestand vertrouwt. Je huidige instellingen, blokkeerlijst, gebruikersstijlen en aangepaste scripts worden vervangen.",
     "importSettingsDone": "Geïmporteerd: {{sections}}",
@@ -456,11 +456,11 @@
     "cookieFaq": "Hoe je cookies injecteert",
     "injectCookieAction": "Cookie injecteren",
     "groupYouTube": "YouTube",
-    "groupNouTube": "NouTube",
+    "groupNouTube": "NoTube",
     "preferencesComments": "Reacties",
     "sidebar": "Zijbalk",
     "preferencesYouTubeHint": "YouTube-voorkeuren",
-    "preferencesNouTubeHint": "NouTube-voorkeuren"
+    "preferencesNouTubeHint": "NoTube-voorkeuren"
   },
   "native": {
     "format_bestQuality": "Beste kwaliteit",

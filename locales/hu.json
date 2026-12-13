@@ -443,7 +443,7 @@
     "importTakeout": "Importálás a YouTube Takeoutból",
     "exportLabel": "Könyvjelzők exportálása CSV-fájlba",
     "importSettings": "Beállítások importálása",
-    "importSettingsDescription": "Beállítások visszaállítása egy NouTube beállításfájlból",
+    "importSettingsDescription": "Beállítások visszaállítása egy NoTube beállításfájlból",
     "importSettingsConfirm": "Ez felülírja a jelenlegi beállításokat, tiltólistát, felhasználói stílusokat és egyéni szkripteket. Folytatod?",
     "importSettingsWithScriptsConfirm": "Ez a fájl {{count}} engedélyezett egyéni szkriptet tartalmaz, amely kódot futtathat a YouTube-on belül. Csak akkor folytasd, ha megbízol a fájlban. A jelenlegi beállítások, a tiltólista, a felhasználói stílusok és az egyéni szkriptek felülírásra kerülnek.",
     "importSettingsDone": "Importálva: {{sections}}",
@@ -456,11 +456,11 @@
     "cookieFaq": "Hogyan szúrhatók be sütik",
     "injectCookieAction": "Süti beszúrása",
     "groupYouTube": "YouTube",
-    "groupNouTube": "NouTube",
+    "groupNouTube": "NoTube",
     "preferencesComments": "Hozzászólások",
     "sidebar": "Oldalsáv",
     "preferencesYouTubeHint": "YouTube-beállítások",
-    "preferencesNouTubeHint": "NouTube-beállítások"
+    "preferencesNouTubeHint": "NoTube-beállítások"
   },
   "native": {
     "format_bestQuality": "Legjobb minőség",

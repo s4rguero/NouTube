@@ -405,7 +405,7 @@
     "importTakeout": "Importa da YouTube Takeout",
     "exportLabel": "Esporta i preferiti in un file CSV",
     "importSettings": "Importa impostazioni",
-    "importSettingsDescription": "Ripristina le impostazioni da un file di impostazioni NouTube",
+    "importSettingsDescription": "Ripristina le impostazioni da un file di impostazioni NoTube",
     "importSettingsConfirm": "Questo sostituisce le tue impostazioni attuali, l’elenco di blocco, gli stili utente e gli script personalizzati. Continuare?",
     "importSettingsWithScriptsConfirm": "Questo file contiene {{count}} script personalizzati attivi, che possono eseguire codice all’interno di YouTube. Continua solo se ti fidi del file. Le tue impostazioni attuali, l’elenco di blocco, gli stili utente e gli script personalizzati verranno sostituiti.",
     "importSettingsDone": "Importato: {{sections}}",
@@ -415,11 +415,11 @@
     "injectCookieTitle": "Inietta il cookie di autenticazione nella webview",
     "injectCookieHint": "Copia il valore dell’header Cookie dal browser del tuo PC. È un metodo alternativo per quando non riesci ad accedere con email e password.",
     "groupYouTube": "YouTube",
-    "groupNouTube": "NouTube",
+    "groupNouTube": "NoTube",
     "preferencesComments": "Commenti",
     "sidebar": "Barra laterale",
     "preferencesYouTubeHint": "Preferenze di YouTube",
-    "preferencesNouTubeHint": "Preferenze di NouTube",
+    "preferencesNouTubeHint": "Preferenze di NoTube",
     "dynamicColor": {
       "hint": "Usa la tavolozza dei colori del sistema.",
       "label": "Colore dinamico"

@@ -443,7 +443,7 @@
     "importTakeout": "นำเข้าจาก YouTube Takeout",
     "exportLabel": "ส่งออกบุ๊กมาร์กเป็นไฟล์ CSV",
     "importSettings": "นำเข้าการตั้งค่า",
-    "importSettingsDescription": "กู้คืนการตั้งค่าจากไฟล์การตั้งค่า NouTube",
+    "importSettingsDescription": "กู้คืนการตั้งค่าจากไฟล์การตั้งค่า NoTube",
     "importSettingsConfirm": "การดำเนินการนี้จะแทนที่การตั้งค่าปัจจุบัน รายการบล็อก สไตล์ผู้ใช้ และสคริปต์ที่กำหนดเอง ดำเนินการต่อหรือไม่?",
     "importSettingsWithScriptsConfirm": "ไฟล์นี้มีสคริปต์ที่กำหนดเองซึ่งเปิดใช้งานอยู่ {{count}} รายการ ซึ่งสามารถรันโค้ดภายใน YouTube ได้ ดำเนินการต่อเฉพาะเมื่อคุณเชื่อถือไฟล์นี้เท่านั้น การตั้งค่าปัจจุบัน รายการบล็อก สไตล์ผู้ใช้ และสคริปต์ที่กำหนดเองของคุณจะถูกแทนที่",
     "importSettingsDone": "นำเข้าแล้ว: {{sections}}",
@@ -456,11 +456,11 @@
     "cookieFaq": "วิธีแทรกคุกกี้",
     "injectCookieAction": "แทรกคุกกี้",
     "groupYouTube": "YouTube",
-    "groupNouTube": "NouTube",
+    "groupNouTube": "NoTube",
     "preferencesComments": "ความคิดเห็น",
     "sidebar": "แถบด้านข้าง",
     "preferencesYouTubeHint": "การตั้งค่ากำหนดของ YouTube",
-    "preferencesNouTubeHint": "การตั้งค่ากำหนดของ NouTube"
+    "preferencesNouTubeHint": "การตั้งค่ากำหนดของ NoTube"
   },
   "native": {
     "format_bestQuality": "คุณภาพดีที่สุด",

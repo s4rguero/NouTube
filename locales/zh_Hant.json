@@ -444,7 +444,7 @@
     "importTakeout": "從 YouTube Takeout 匯入",
     "exportLabel": "將書籤匯出為 CSV 檔案",
     "importSettings": "匯入設定",
-    "importSettingsDescription": "從 NouTube 設定檔還原設定",
+    "importSettingsDescription": "從 NoTube 設定檔還原設定",
     "importSettingsConfirm": "這將會取代您目前的設定、封鎖名單、使用者樣式與自訂腳本。是否繼續？",
     "importSettingsWithScriptsConfirm": "此檔案包含 {{count}} 個已啟用的自訂腳本，可能會在 YouTube 內執行程式碼。僅在您信任此檔案時繼續。您目前的設定、封鎖名單、使用者樣式與自訂腳本將被取代。",
     "importSettingsDone": "已匯入：{{sections}}",
@@ -457,11 +457,11 @@
     "cookieFaq": "如何注入 Cookie",
     "injectCookieAction": "注入 Cookie",
     "groupYouTube": "YouTube",
-    "groupNouTube": "NouTube",
+    "groupNouTube": "NoTube",
     "preferencesComments": "留言",
     "sidebar": "側邊欄",
     "preferencesYouTubeHint": "YouTube 偏好設定",
-    "preferencesNouTubeHint": "NouTube 偏好設定"
+    "preferencesNouTubeHint": "NoTube 偏好設定"
   },
   "native": {
     "format_bestQuality": "最佳畫質",

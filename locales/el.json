@@ -443,7 +443,7 @@
     "importTakeout": "Εισαγωγή από το YouTube Takeout",
     "exportLabel": "Εξαγωγή σελιδοδεικτών σε αρχείο CSV",
     "importSettings": "Εισαγωγή ρυθμίσεων",
-    "importSettingsDescription": "Επαναφορά ρυθμίσεων από αρχείο ρυθμίσεων NouTube",
+    "importSettingsDescription": "Επαναφορά ρυθμίσεων από αρχείο ρυθμίσεων NoTube",
     "importSettingsConfirm": "Αυτό θα αντικαταστήσει τις τρέχουσες ρυθμίσεις, τη λίστα αποκλεισμού, τα στυλ χρήστη και τα προσαρμοσμένα σενάρια. Συνέχεια;",
     "importSettingsWithScriptsConfirm": "Αυτό το αρχείο περιέχει {{count}} ενεργοποιημένο/α προσαρμοσμένο/α σενάριο/α, τα οποία μπορούν να εκτελέσουν κώδικα μέσα στο YouTube. Συνεχίστε μόνο εάν εμπιστεύεστε το αρχείο. Οι τρέχουσες ρυθμίσεις, η λίστα αποκλεισμού, τα στυλ χρήστη και τα προσαρμοσμένα σενάρια θα αντικατασταθούν.",
     "importSettingsDone": "Εισήχθησαν: {{sections}}",
@@ -456,11 +456,11 @@
     "cookieFaq": "Πώς να εισαγάγετε cookies",
     "injectCookieAction": "Εισαγωγή cookie",
     "groupYouTube": "YouTube",
-    "groupNouTube": "NouTube",
+    "groupNouTube": "NoTube",
     "preferencesComments": "Σχόλια",
     "sidebar": "Πλαϊνή γραμμή",
     "preferencesYouTubeHint": "Προτιμήσεις YouTube",
-    "preferencesNouTubeHint": "Προτιμήσεις NouTube"
+    "preferencesNouTubeHint": "Προτιμήσεις NoTube"
   },
   "native": {
     "format_bestQuality": "Βέλτιστη ποιότητα",

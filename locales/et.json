@@ -443,7 +443,7 @@
     "importTakeout": "Impordi teenusest YouTube Takeout",
     "exportLabel": "Ekspordi järjehoidjad CSV-faili",
     "importSettings": "Impordi seaded",
-    "importSettingsDescription": "Taasta seaded NouTube'i seadete failist",
+    "importSettingsDescription": "Taasta seaded NoTube'i seadete failist",
     "importSettingsConfirm": "See asendab sinu praegused seaded, blokeerimisloendi, kasutaja stiilid ja kohandatud skriptid. Kas jätkata?",
     "importSettingsWithScriptsConfirm": "See fail sisaldab {{count}} lubatud kohandatud skripti, mis võivad käivitada koodi YouTube'is. Jätka ainult siis, kui usaldad faili. Sinu praegused seaded, blokeerimisloend, kasutaja stiilid ja kohandatud skriptid asendatakse.",
     "importSettingsDone": "Imporditud: {{sections}}",
@@ -456,11 +456,11 @@
     "cookieFaq": "Kuidas küpsiseid süstida",
     "injectCookieAction": "Süsti küpsis",
     "groupYouTube": "YouTube",
-    "groupNouTube": "NouTube",
+    "groupNouTube": "NoTube",
     "preferencesComments": "Kommentaarid",
     "sidebar": "Külgriba",
     "preferencesYouTubeHint": "YouTube'i eelistused",
-    "preferencesNouTubeHint": "NouTube'i eelistused"
+    "preferencesNouTubeHint": "NoTube'i eelistused"
   },
   "native": {
     "format_bestQuality": "Parim kvaliteet",

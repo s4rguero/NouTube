@@ -443,7 +443,7 @@
     "importTakeout": "Importera från YouTube Takeout",
     "exportLabel": "Exportera bokmärken till en CSV-fil",
     "importSettings": "Importera inställningar",
-    "importSettingsDescription": "Återställ inställningar från en inställningsfil för NouTube",
+    "importSettingsDescription": "Återställ inställningar från en inställningsfil för NoTube",
     "importSettingsConfirm": "Detta ersätter dina nuvarande inställningar, blockeringslista, användarstilar och anpassade skript. Vill du fortsätta?",
     "importSettingsWithScriptsConfirm": "Denna fil innehåller {{count}} aktiverat/aktiverade anpassade skript som kan köra kod inuti YouTube. Fortsätt endast om du litar på filen. Dina nuvarande inställningar, blockeringslista, användarstilar och anpassade skript kommer att ersättas.",
     "importSettingsDone": "Importerade: {{sections}}",
@@ -456,11 +456,11 @@
     "cookieFaq": "Hur du infogar cookies",
     "injectCookieAction": "Infoga cookie",
     "groupYouTube": "YouTube",
-    "groupNouTube": "NouTube",
+    "groupNouTube": "NoTube",
     "preferencesComments": "Kommentarer",
     "sidebar": "Sidopanel",
     "preferencesYouTubeHint": "Inställningar för YouTube",
-    "preferencesNouTubeHint": "Inställningar för NouTube"
+    "preferencesNouTubeHint": "Inställningar för NoTube"
   },
   "native": {
     "format_bestQuality": "Bästa kvalitet",

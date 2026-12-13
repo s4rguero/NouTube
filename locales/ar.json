@@ -443,7 +443,7 @@
     "importTakeout": "استيراد من YouTube Takeout",
     "exportLabel": "تصدير الإشارات المرجعية إلى ملف CSV",
     "importSettings": "استيراد الإعدادات",
-    "importSettingsDescription": "استعادة الإعدادات من ملف إعدادات NouTube",
+    "importSettingsDescription": "استعادة الإعدادات من ملف إعدادات NoTube",
     "importSettingsConfirm": "سيؤدي هذا إلى استبدال إعداداتك الحالية وقائمة الحظر وأنماط المستخدم والسكربتات المخصصة. هل تريد المتابعة؟",
     "importSettingsWithScriptsConfirm": "يحتوي هذا الملف على {{count}} سكربت(ات) مخصصة مُمكَّنة، والتي يمكنها تشغيل تعليمات برمجية داخل YouTube. لا تتابع إلا إذا كنت تثق بالملف. سيتم استبدال إعداداتك الحالية وقائمة الحظر وأنماط المستخدم والسكربتات المخصصة.",
     "importSettingsDone": "تم استيراد: {{sections}}",
@@ -456,11 +456,11 @@
     "cookieFaq": "كيفية حقن ملفات تعريف الارتباط",
     "injectCookieAction": "حقن ملف تعريف الارتباط",
     "groupYouTube": "YouTube",
-    "groupNouTube": "NouTube",
+    "groupNouTube": "NoTube",
     "preferencesComments": "التعليقات",
     "sidebar": "الشريط الجانبي",
     "preferencesYouTubeHint": "تفضيلات YouTube",
-    "preferencesNouTubeHint": "تفضيلات NouTube"
+    "preferencesNouTubeHint": "تفضيلات NoTube"
   },
   "native": {
     "format_bestQuality": "أفضل جودة",

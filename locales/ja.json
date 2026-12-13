@@ -443,7 +443,7 @@
     "importTakeout": "YouTube Takeoutからインポート",
     "exportLabel": "ブックマークをCSVファイルにエクスポート",
     "importSettings": "設定をインポート",
-    "importSettingsDescription": "NouTubeの設定ファイルから設定を復元します",
+    "importSettingsDescription": "NoTubeの設定ファイルから設定を復元します",
     "importSettingsConfirm": "現在の設定、ブロックリスト、ユーザースタイル、カスタムスクリプトが上書きされます。続行しますか？",
     "importSettingsWithScriptsConfirm": "このファイルには有効なカスタムスクリプトが {{count}} 件含まれており、YouTube内でコードを実行できます。信頼できるファイルの場合のみ続行してください。現在の設定、ブロックリスト、ユーザースタイル、カスタムスクリプトは上書きされます。",
     "importSettingsDone": "インポート完了: {{sections}}",
@@ -456,11 +456,11 @@
     "cookieFaq": "Cookieの挿入方法",
     "injectCookieAction": "Cookieを挿入",
     "groupYouTube": "YouTube",
-    "groupNouTube": "NouTube",
+    "groupNouTube": "NoTube",
     "preferencesComments": "コメント",
     "sidebar": "サイドバー",
     "preferencesYouTubeHint": "YouTubeの設定",
-    "preferencesNouTubeHint": "NouTubeの設定"
+    "preferencesNouTubeHint": "NoTubeの設定"
   },
   "native": {
     "format_bestQuality": "最高画質",
