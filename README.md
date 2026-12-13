@@ -1,67 +1,84 @@
-# <img src="desktop/icon.png" align="top" height="44"> NouTube
+# <img src="assets/images/icon.png" align="top" height="44"> NoTube
 
-Android, iOS, and Desktop app for YouTube and YouTube Music.
+Versión personal de [NouTube](https://github.com/nonbili/NouTube) para Android: YouTube y YouTube Music en una sola app, sin anuncios y con reproducción en segundo plano.
 
-Install from F-Droid, or download APK from GitHub.
+> Esta es una compilación para uso propio. No se distribuye ni se publica en ninguna tienda.
+> Todo el mérito de la app es del proyecto original **NouTube** de [Nonbili](https://github.com/nonbili).
 
-[<img src="https://img.shields.io/badge/F--Droid-1976D2?style=for-the-badge&logo=f-droid"
-    alt="Get it on F-Droid"
-    height="80">](https://f-droid.org/packages/jp.nonbili.noutube)
-[<img src="https://img.shields.io/badge/GitHub%20Releases-100000?style=for-the-badge&logo=github"
-      alt="Get it on GitHub"
-      hspace="16"
-      height="50">](https://github.com/nonbili/NouTube/releases/latest)
-[<img src="https://img.shields.io/badge/TestFlight-0D96F6?style=for-the-badge&logo=appstore&logoColor=white"
-    alt="Join the iOS beta on TestFlight"
-    height="50">](https://testflight.apple.com/join/kkUdF2hV)
+<p align="center">
+  <img src="assets/images/icon.png" width="160" alt="Icono de NoTube: botón de play rojo con auriculares azul oscuro">
+</p>
 
-Find Linux, macOS, Windows versions in [NouTube-Desktop](https://github.com/nonbili/NouTube-Desktop).
+## Diferencias con NouTube
 
-Or use the browser extension on Firefox and Chrome.
+| | NouTube (original) | NoTube (esta versión) |
+|---|---|---|
+| Nombre de la app | NouTube | **NoTube** |
+| ID del paquete | `jp.nonbili.noutube` | **`com.sarguero.notube`** |
+| Icono | Nutria con botón de play | **Botón de play rojo con auriculares azul oscuro** |
+| Feed de versiones (Ajustes → Changelog) | Se descarga de GitHub | **Desactivado**: no se hace ninguna petición |
+| Variante recomendada | `full` (GitHub) / `foss` (F-Droid) | **`foss`** |
+| Firma | Clave de Nonbili | Keystore local de quien compila |
 
-[<img src="https://img.shields.io/badge/Firefox%20Add--ons-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white"
-    alt="Get it on Firefox Add-ons"
-    height="50">](https://addons.mozilla.org/addon/noutube/)
-[<img src="https://img.shields.io/badge/Chrome%20Web%20Store-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white"
-      alt="Get it on Chrome Web Store"
-      hspace="16"
-      height="50">](https://chromewebstore.google.com/detail/noutube/cpmippodfdmialcoaegbbmhpdamodoif)
+Al tener otro ID de paquete, NoTube puede estar instalada a la vez que NouTube. Son apps independientes y no comparten datos: para pasar marcadores o ajustes, usa Exportar en una e Importar en la otra.
 
-## Features
+Siguen apareciendo como «NouTube» la cuenta y la suscripción **NouTube Sync**, porque son un servicio del proyecto original, y el enlace a GitHub en *Ajustes → Acerca de*.
 
-- No ads
-- Plays in the background
-- Manage video/music library without login
-- Manage watch history without login
-- Download video
-- RSS feed reader for YouTube channels
-- Hide shorts
-- Live chat
-- Play original audio
-- Customize with CSS
+## Icono
 
-## How it works
+El icono es el botón de play rojo con unos auriculares azul oscuro puestos. No tiene fondo y ocupa el máximo tamaño posible. Los auriculares llevan un contorno oscuro para que se distingan tanto en tema claro como en oscuro.
 
-- Wrap https://m.youtube.com and https://music.youtube.com in Android webview
-- Inject code to block ads
-- Hook playback controls and support playing in background
+| Archivo | Uso |
+|---|---|
+| `assets/images/icon.png` | Icono clásico (launchers antiguos) |
+| `assets/images/adaptive-icon.png` | Primer plano del icono adaptativo; cabe en la máscara circular sin recortes |
+| `assets/images/monochrome-icon.png` | Silueta para los iconos temáticos de Android 13+ |
+| `assets/images/splash-icon.png` | Logo de la pantalla de carga |
+| `modules/nou-tube-view/android/src/main/res/drawable/icon.xml` | Icono de la notificación de reproducción (vectorial) |
 
-## Screenshots
+El fondo del icono adaptativo es transparente (`backgroundColor: '#00000000'` en `app.config.ts`).
 
-<img src="metadata/en-US/images/phoneScreenshots/1.jpg" width="240" alt="Ad-free playback"> <img src="metadata/en-US/images/phoneScreenshots/2.jpg" width="240" alt="Background playback"> <img src="metadata/en-US/images/phoneScreenshots/3.jpg" width="240" alt="Channel feeds">
+Los PNG se generan con [`scripts/generate-icons.swift`](scripts/generate-icons.swift) (requiere macOS):
 
-<img src="metadata/en-US/images/phoneScreenshots/4.jpg" width="240" alt="Distraction controls"> <img src="metadata/en-US/images/phoneScreenshots/5.jpg" width="240" alt="Content filters"> <img src="metadata/en-US/images/phoneScreenshots/6.jpg" width="240" alt="Playback controls">
+```shell
+# Regenera los iconos en assets/images y deja vistas previas en /tmp/notube-preview
+swift scripts/generate-icons.swift assets/images /tmp/notube-preview
+```
 
-[Android and iOS store screenshots](metadata/en-US/screenshots/README.md)
+Los colores, tamaños y la geometría están al principio del script. Después de regenerarlos hay que volver a hacer `expo prebuild` (ver [compilación](CONTRIBUTING.md)).
 
-## Contributing
+## Funcionalidades
 
-You can find [contributing instructions here](/CONTRIBUTING.md)
+Son las de NouTube:
 
-## Translation
+- Sin anuncios
+- Reproducción en segundo plano
+- Biblioteca de vídeos y música sin iniciar sesión
+- Historial de reproducción sin iniciar sesión
+- Descarga de vídeos (yt-dlp)
+- Lector de feeds RSS de canales de YouTube
+- Ocultar Shorts
+- Chat en directo
+- Reproducir el audio original
+- Personalización con CSS
 
-Translation is supported by [Weblate](https://hosted.weblate.org/projects/noutube).
+## Cómo funciona
 
-## Note
+- Muestra https://m.youtube.com y https://music.youtube.com dentro de un WebView de Android.
+- Inyecta código para bloquear los anuncios.
+- Intercepta los controles de reproducción para poder reproducir en segundo plano.
 
-We're not affiliated with any .org websites.
+## Iniciar sesión en Google
+
+Google suele bloquear el inicio de sesión dentro de WebViews («Es posible que este navegador o esta app no sean seguros»). Es lo esperado y no es un fallo de la app. Hay dos alternativas:
+
+1. **Usarla sin cuenta.** La biblioteca y el historial se guardan en el propio móvil.
+2. **Inyectar las cookies**: inicia sesión en YouTube con Chrome en el ordenador, exporta las cookies con la extensión *Get cookies.txt LOCALLY* e impórtalas en *Ajustes → Tools → Inject cookie*. Borra el archivo `.txt` al terminar, porque equivale a tu sesión de Google.
+
+## Compilación
+
+Consulta la [guía de compilación](CONTRIBUTING.md).
+
+## Licencia
+
+[AGPL-3.0](LICENSE), igual que el proyecto original. NoTube es una modificación de [NouTube](https://github.com/nonbili/NouTube) (© Nonbili Inc.).

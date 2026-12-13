@@ -1,0 +1,6 @@
+# Equivalente pnpm del workspace de bun (package.json "workspaces" + bunfig.toml).
+packages:
+  - desktop
+  - extension
+# React Native/Expo necesita node_modules plano (equivale a linker = "hoisted" de bunfig.toml)
+nodeLinker: hoisted

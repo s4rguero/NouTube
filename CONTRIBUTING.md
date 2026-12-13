@@ -1,77 +1,122 @@
-# Contributing
+# Compilación de NoTube
 
-Thank you for your interest in contributing to [NouTube](https://github.com/nonbili/NouTube) !
+Guía para compilar la APK de Android de NoTube a partir de este repositorio. Para saber qué es NoTube y en qué se diferencia de NouTube, consulta el [README](README.md).
 
-Please read this guide before submitting changes.
+## Requisitos
 
-## Before you start
-
-Knowledge of JavaScript/TypeScript, React and ReactNative makes it easier to contribute to the project.
-
-## Installation
-
-Here you will find instructions to install NouTube.
-
-### Prerequisites
-
-- [bun](https://bun.com/docs/installation)
-- [Android SDK](https://developer.android.com/studio): if you want to build the android app
-- [Expo Go](https://play.google.com/store/apps/details?id=host.exp.exponent): if you want to use Expo Go on your phone
-
-### Installing the project
-
-- Clone the project:
+- **macOS** (el generador de iconos usa CoreGraphics; la compilación Android también funciona en Linux)
+- **Node.js** 24
+- **pnpm** 11
+- **JDK 21**
+- **Android SDK** con `build-tools` y la variable `ANDROID_HOME` apuntando a él
+- **bun**, solo para generar el script que se inyecta en YouTube (ver paso 2)
 
 ```shell
-git clone https://github.com/nonbili/NouTube.git 
+export ANDROID_HOME=~/Library/Android/sdk
 ```
 
-- Install all dependencies:
+## pnpm en lugar de bun
+
+El proyecto original usa bun. Para usar pnpm, el archivo `pnpm-workspace.yaml` reproduce lo que bun hace con `package.json` (`workspaces`) y `bunfig.toml`:
+
+```yaml
+packages:
+  - desktop
+  - extension
+nodeLinker: hoisted
+```
+
+- `nodeLinker: hoisted` deja `node_modules` plano, como lo necesitan React Native y Expo. En pnpm 11 esta opción ya **no** se lee del `.npmrc`.
+- `packages` instala también las dependencias de `desktop/` y `extension/`. El código compartido de la app las importa aunque en Android no se usen (por ejemplo `@radix-ui/colors`).
+
+## Pasos
+
+### 1. Instalar dependencias
 
 ```shell
-bun install
+pnpm install
 ```
 
-- Build in dev mode:
+### 2. Generar el script inyectado
+
+La app inyecta `assets/scripts/main.bjs` en las páginas de YouTube. Este archivo está en `.gitignore`, así que hay que generarlo a partir de `content/`:
 
 ```shell
-bun dev
+pnpm bundle   # ejecuta: bun build --target browser content/main.ts --outfile assets/scripts/main.bjs
 ```
 
-- Build the android app:
+Este paso necesita `bun` instalado. Si `content/` no ha cambiado respecto a una versión oficial de NouTube, el archivo es idéntico al `res/raw/assets_scripts_main.bjs` de la APK oficial de esa versión.
+
+### 3. Generar el proyecto nativo
+
+`android/` se genera a partir de `app.config.ts` (nombre, ID del paquete, iconos, plugins):
 
 ```shell
-bun android
+CI=1 pnpm exec expo prebuild -p android --clean --no-install
 ```
 
-### Troubleshooting
+Hay que repetirlo cada vez que cambies `app.config.ts`, los iconos o los plugins.
 
-#### "Failed to resolve the Android SDK path..."
-
-Make sure that you have the android SDK installed and the environment variable set with the SDK location.
+### 4. Compilar la variante foss
 
 ```shell
-export ANDROID_HOME=/home/john/Android/sdk
+cd android
+NODE_ENV=production ./gradlew assembleFossRelease -PreactNativeArchitectures=arm64-v8a
+cd ..
 ```
 
-## Pull requests
+- `foss` excluye ML Kit. Firebase queda en forma mínima porque lo arrastra `expo-notifications`, pero **no puede activarse**: el proyecto no incluye `google-services.json` ni ninguna configuración de Firebase.
+- `-PreactNativeArchitectures=arm64-v8a` compila solo para arm64, lo que sirve para cualquier móvil moderno y reduce mucho el tiempo. Gradle genera igualmente una APK por arquitectura, pero solo la de arm64 sirve.
+- La primera compilación tarda unos 30 minutos.
 
-1. Use a dedicated branch for your work.
-2. Ensure that your code passes the lint check.
-3. Maintainers may request changes before merging.
+El resultado, sin firmar, queda en `android/app/build/outputs/apk/foss/release/app-foss-arm64-v8a-release-unsigned.apk`.
 
-## Style guidelines
+### 5. Firmar la APK
 
-### Commits
+El plugin `plugins/withAndroidPlugin.ts` quita la firma de las compilaciones release, así que hay que firmarla a mano. Para uso personal basta con la keystore de depuración local de Android:
 
-Your commits must:
+```shell
+BT=$ANDROID_HOME/build-tools/36.1.0
+mkdir -p dist
+$BT/zipalign -f -p 4 android/app/build/outputs/apk/foss/release/app-foss-arm64-v8a-release-unsigned.apk dist/aligned.apk
+$BT/apksigner sign --ks ~/.android/debug.keystore --ks-pass pass:android \
+    --ks-key-alias androiddebugkey --key-pass pass:android \
+    --out dist/NoTube-<versión>-foss-arm64.apk dist/aligned.apk
+rm dist/aligned.apk dist/*.idsig
+$BT/apksigner verify --print-certs dist/NoTube-<versión>-foss-arm64.apk
+```
 
-- Be meaningful
-- Refer the issue (if you are fixing an issue)
+Las actualizaciones deben firmarse **con la misma keystore**. Si cambia (otro ordenador, keystore borrada), hay que desinstalar NoTube antes de instalar la nueva versión, y se pierden los datos de la app.
 
-Example: android(0.4.3): support sponsor block, fix #7
+### 6. Instalar
 
-## Labels
+Copia la APK al móvil y ábrela, o instálala con `adb`:
 
-Prefix your issues and PRs with labels to indicate their type such as:
-`[bug]`, `[enhancement]`, `[question]` etc...
+```shell
+adb install -r dist/NoTube-<versión>-foss-arm64.apk
+```
+
+## Desarrollo
+
+Para probar cambios con recarga en caliente:
+
+```shell
+pnpm exec expo run:android --variant fossDebug
+```
+
+## Problemas conocidos
+
+| Error | Causa y solución |
+|---|---|
+| `Cannot find module '@expo/config-plugins'` en `createReleaseExpoConfig` | `node_modules` no está plano. Comprueba que `pnpm config get node-linker` devuelve `hoisted` y reinstala (`rm -rf node_modules && pnpm install`). |
+| `Unable to resolve module @radix-ui/colors` (u otro paquete de `desktop/` o `extension/`) | Faltan las dependencias de esos sub-proyectos. Comprueba la sección `packages` de `pnpm-workspace.yaml` y reinstala. |
+| `Failed to resolve the Android SDK path` | Falta `ANDROID_HOME`. |
+| El launcher sigue mostrando el icono antiguo | Desinstala la app y vuelve a instalarla; algunos launchers guardan el icono en caché. |
+| `INSTALL_FAILED_UPDATE_INCOMPATIBLE` al instalar | La APK está firmada con otra clave que la instalada. Desinstala NoTube primero. |
+
+Para comprobar rápido que el JavaScript empaqueta sin errores, sin lanzar Gradle:
+
+```shell
+NODE_ENV=production pnpm exec expo export:embed --platform android --dev false \
+    --entry-file index.js --bundle-output /tmp/index.android.bundle --assets-dest /tmp/notube-assets
+```
