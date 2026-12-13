@@ -73,7 +73,13 @@ Son las de NouTube:
 Google suele bloquear el inicio de sesión dentro de WebViews («Es posible que este navegador o esta app no sean seguros»). Es lo esperado y no es un fallo de la app. Hay dos alternativas:
 
 1. **Usarla sin cuenta.** La biblioteca y el historial se guardan en el propio móvil.
-2. **Inyectar las cookies**: inicia sesión en YouTube con Chrome en el ordenador, exporta las cookies con la extensión *Get cookies.txt LOCALLY* e impórtalas en *Ajustes → Tools → Inject cookie*. Borra el archivo `.txt` al terminar, porque equivale a tu sesión de Google.
+2. **Inyectar las cookies** de una sesión iniciada en el navegador del ordenador, sin instalar nada:
+   1. Inicia sesión en youtube.com desde una ventana privada, abre `https://www.youtube.com/robots.txt` en otra pestaña y cierra la de YouTube.
+   2. En DevTools → Network, copia el valor del encabezado `cookie` de la petición `robots.txt` y cierra la ventana privada.
+   3. Pasa el archivo al móvil con `adb push`.
+   4. En NoTube, ve a *Configuración → Herramientas*: primero **«Borrar datos de la vista web»** y después **«Inyectar cookie…» → Importar → Guardar**.
+
+   Los pasos detallados, los motivos y la solución a los problemas habituales están en la **[guía de inicio de sesión](docs/inicio-de-sesion.md)**.
 
 ## Compilación
 
