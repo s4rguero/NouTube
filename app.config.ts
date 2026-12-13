@@ -46,7 +46,7 @@ module.exports = ({ config }: { config: ExpoConfig }) => {
       adaptiveIcon: {
         foregroundImage: './assets/images/adaptive-icon.png',
         monochromeImage: './assets/images/monochrome-icon.png',
-        backgroundColor: '#ffffff',
+        backgroundColor: '#00000000',
       },
       predictiveBackGestureEnabled: false,
       package: 'com.sarguero.notube',
