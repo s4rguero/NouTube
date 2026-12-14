@@ -15,6 +15,16 @@ import { share } from '@/lib/share'
 import { MaterialButton, MaterialCommunityButton } from '../button/IconButtons'
 import { library$ } from '@/states/library'
 import { getBookmarkKey, normalizeUrl } from '@/lib/url'
+import {
+  getHomeFromUrl,
+  getHomeUrl,
+  getNextHome,
+  HOME_ICONS,
+  HOME_LABELS,
+  HOME_ORDER,
+  HOME_SYSTEM_IMAGES,
+  isMusariUrl,
+} from '@/lib/home'
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { t } from 'i18next'
 import { hasSleepTimerNativeSupport } from '@/lib/sleep-timer-native'
@@ -79,7 +89,13 @@ const TabFavicon: React.FC<{ tab: Tab; color: string }> = ({ tab, color }) => {
   }
   return (
     <MaterialIcons
-      name={tab.url.includes('music.youtube.com') ? 'library-music' : 'smart-display'}
+      name={
+        tab.url.includes('music.youtube.com')
+          ? 'library-music'
+          : isMusariUrl(tab.url)
+            ? HOME_ICONS.musari
+            : 'smart-display'
+      }
       size={18}
       color={color}
     />
@@ -117,6 +133,9 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
   const activeTab = tabs[activeTabIndex]
   const activePageUrl = useActivePageUrl()
   const isYTMusic = activePageUrl.includes('music.youtube.com')
+  const currentHome = getHomeFromUrl(activePageUrl)
+  const nextHome = getNextHome(currentHome)
+  const otherHomes = HOME_ORDER.filter((home) => home !== currentHome)
   const desktopMode = useDesktopMode(isYTMusic)
   const normalizedActivePageUrl = activePageUrl ? normalizeUrl(activePageUrl) : ''
   const feedsEnabled = useValue(settings$.feedsEnabled)
@@ -159,16 +178,13 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
   const pageType = getPageType(activePageUrl)
   const showPictureInPictureButton = isIos && (pageType?.type === 'watch' || pageType?.type === 'shorts')
 
+  // Recorre YouTube -> YouTube Music -> Musari -> YouTube.
   const onToggleHome = () => {
-    let newUrl = 'https://music.youtube.com'
-    if (isYTMusic) {
-      newUrl = isWeb ? 'https://www.youtube.com' : 'https://m.youtube.com'
-    }
-    updateUrl(newUrl)
+    updateUrl(getHomeUrl(nextHome, isWeb))
   }
 
   const onOpenHome = () => {
-    updateUrl(isYTMusic ? 'https://music.youtube.com/' : isWeb ? 'https://www.youtube.com/' : 'https://m.youtube.com/')
+    updateUrl(getHomeUrl(currentHome, isWeb))
   }
 
   const goBack = () => navigateHistory(getNoutube(), 'back')
@@ -254,14 +270,14 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
     library: showLibraryButtonInHeader
       ? { icon: isYTMusic ? 'library-music' : 'video-library', onPress: () => ui$.libraryModalOpen.set(true) }
       : null,
-    feed: !isYTMusic && feedsEnabled ? { icon: 'rss-feed', onPress: () => ui$.feedModalOpen.set(true) } : null,
+    feed: currentHome === 'yt' && feedsEnabled ? { icon: 'rss-feed', onPress: () => ui$.feedModalOpen.set(true) } : null,
     back: !isWeb && showBackButtonInHeader ? { icon: 'arrow-back', onPress: goBack } : null,
     forward: !isWeb && showForwardButtonInHeader ? { icon: 'arrow-forward', onPress: goForward } : null,
     reload: !isWeb && showReloadButtonInHeader ? { icon: 'refresh', onPress: reloadPage } : null,
     home: showHomeButtonInHeader ? { icon: 'home', onPress: onOpenHome } : null,
     history: showHistoryButtonInHeader ? { icon: 'history', onPress: () => ui$.historyModalOpen.set(true) } : null,
     'switch-home': showMenuButton('switch-home')
-      ? { icon: isYTMusic ? 'video-library' : 'library-music', onPress: onToggleHome }
+      ? { icon: HOME_ICONS[nextHome], onPress: onToggleHome }
       : null,
     'desktop-mode': showMenuButton('desktop-mode')
       ? {
@@ -457,7 +473,7 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
                 onPress={button.onPress}
                 accessibilityRole="button"
                 accessibilityLabel={
-                  id === 'switch-home' ? (isYTMusic ? 'YouTube' : 'YouTube Music') : getToolbarButtonLabel(id)
+                  id === 'switch-home' ? HOME_LABELS[nextHome] : getToolbarButtonLabel(id)
                 }
               />
             )
@@ -611,18 +627,12 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
             )
           }
           items={[
-            {
-              label: isYTMusic ? 'YouTube' : 'YouTube Music',
-              icon: (
-                <MaterialIcons
-                  name={isYTMusic ? 'video-library' : 'library-music'}
-                  size={18}
-                  color={headerControlColor}
-                />
-              ),
-              systemImage: isYTMusic ? 'play.rectangle.stack' : 'music.note.house',
-              handler: onToggleHome,
-            },
+            ...otherHomes.map((home) => ({
+              label: HOME_LABELS[home],
+              icon: <MaterialIcons name={HOME_ICONS[home]} size={18} color={headerControlColor} />,
+              systemImage: HOME_SYSTEM_IMAGES[home],
+              handler: () => updateUrl(getHomeUrl(home, isWeb)),
+            })),
             {
               label: t('modals.history'),
               icon: <MaterialIcons name="history" size={18} color={headerControlColor} />,

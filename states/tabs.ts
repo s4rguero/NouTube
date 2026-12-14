@@ -2,6 +2,7 @@ import { observable, syncState, type Observable, when } from '@legendapp/state'
 import { syncObservable } from '@legendapp/state/sync'
 import { ObservablePersistMMKV } from '@legendapp/state/persist-plugins/mmkv'
 import { genId } from '@/lib/utils'
+import { getHomeFromUrl, getHomeUrl } from '@/lib/home'
 import { getLastPlaying, getVideoIdFromUrl, withResumeTime } from '@/lib/last-playing'
 import { history$ } from './history'
 import { settings$ } from './settings'
@@ -43,7 +44,7 @@ const MAX_RECENTLY_CLOSED_TABS = 10
 let startupTabsInitialized = false
 
 export function getDefaultTabUrl() {
-  return settings$.home.get() === 'yt-music' ? 'https://music.youtube.com/' : 'https://www.youtube.com/'
+  return getHomeUrl(settings$.home.get(), true)
 }
 
 function normalizeTabs(data: Partial<Store> | undefined) {
@@ -101,10 +102,7 @@ function getTargetIndex(index?: number) {
 }
 
 function updateHomeFromUrl(url: string) {
-  try {
-    const { host } = new URL(url)
-    settings$.home.set(host === 'music.youtube.com' ? 'yt-music' : 'yt')
-  } catch {}
+  settings$.home.set(getHomeFromUrl(url))
 }
 
 function pushRecentlyClosedTab(tab: Tab | undefined) {

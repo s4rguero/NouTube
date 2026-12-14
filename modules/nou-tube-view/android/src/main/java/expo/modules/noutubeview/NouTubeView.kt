@@ -85,7 +85,9 @@ val AD_BLOCK_HOSTS = arrayOf(
 
 val VIEW_HOSTS = arrayOf(
   "youtube.com",
-  "youtu.be"
+  "youtu.be",
+  // Musari: servicio de música propio, se navega dentro de la app.
+  "musari.sarguero.com"
 )
 
 // How the page reports a fullscreen entry, see FULLSCREEN_MODE_JS.

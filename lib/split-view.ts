@@ -3,6 +3,7 @@ import { ui$ } from '@/states/ui'
 import { settings$ } from '@/states/settings'
 import { isAndroid } from './utils'
 import { isWatchUrl } from './split-watch-url'
+import { getHomeFromUrl } from './home'
 import { retryNativeViewCall } from './native-view-call'
 import { watchLoadUrl } from './watch-load-url'
 
@@ -268,8 +269,9 @@ export function setSplitPageUrl(view: 'browse' | 'player', url: string) {
     ui$.browsePageUrl.set(url)
     let ytMusic = false
     try {
-      ytMusic = new URL(url).host === 'music.youtube.com'
-      settings$.home.set(ytMusic ? 'yt-music' : 'yt')
+      const home = getHomeFromUrl(url)
+      ytMusic = home === 'yt-music'
+      settings$.home.set(home)
     } catch {}
     // YouTube Music is a player in its own right, and the split runs on one
     // player and one media session. A video left loaded here would float over

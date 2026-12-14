@@ -2,6 +2,7 @@ import { observable } from '@legendapp/state'
 import { syncObservable } from '@legendapp/state/sync'
 import { ObservablePersistMMKV } from '@legendapp/state/persist-plugins/mmkv'
 import { isWeb } from '@/lib/utils'
+import { isHome, type Home } from '@/lib/home'
 import { normalizeI18nLanguage, type SupportedI18nLanguage } from '@/lib/i18n'
 import type { DownloadPreset } from '@/lib/download-format'
 import {
@@ -14,7 +15,7 @@ import {
 
 export interface SettingsSnapshot {
   language: SupportedI18nLanguage | null
-  home: 'yt' | 'yt-music'
+  home: Home
 
   autoHideHeader: boolean
   autoHideSidebar: boolean
@@ -94,6 +95,7 @@ interface Store extends SettingsSnapshot {
   lastYtDlpUpdate: number
   setLanguage: (language: SupportedI18nLanguage | null) => void
   isYTMusic: () => boolean
+  isMusari: () => boolean
 }
 
 const clampFraction = (value: unknown, fallback: number) =>
@@ -246,7 +248,7 @@ export const normalizeSettings = <T extends Partial<SettingsSnapshot> | undefine
 
 export const getSettingsSnapshot = (value: Partial<Store> | undefined = settings$.get()): SettingsSnapshot => ({
   language: normalizeI18nLanguage(value?.language),
-  home: value?.home === 'yt-music' ? 'yt-music' : 'yt',
+  home: isHome(value?.home) ? value.home : 'yt',
 
   autoHideHeader: Boolean(value?.autoHideHeader),
   autoHideSidebar: Boolean(value?.autoHideSidebar),
@@ -330,6 +332,7 @@ export const settings$ = observable<Store>({
   },
   home: 'yt',
   isYTMusic: (): boolean => settings$.home.get() === 'yt-music',
+  isMusari: (): boolean => settings$.home.get() === 'musari',
 
   autoHideHeader: false,
   autoHideSidebar: false,

@@ -1,4 +1,5 @@
 import { isWeb } from './utils'
+import { MUSARI_HOST } from './home'
 
 export { removeTrackingParams } from './tracking-url'
 
@@ -15,6 +16,10 @@ export function normalizeUrl(url: string) {
       watch.searchParams.set('v', id)
       return watch.href
     }
+  }
+  // Musari no es YouTube: su url se guarda tal cual.
+  if (newURL.host === MUSARI_HOST) {
+    return newURL.href
   }
   if (!['m.youtube.com', 'music.youtube.com'].includes(newURL.host)) {
     newURL.host = 'm.youtube.com'

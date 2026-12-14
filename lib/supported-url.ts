@@ -1,4 +1,13 @@
-const SUPPORTED_HOSTS = new Set(['youtube.com', 'www.youtube.com', 'm.youtube.com', 'music.youtube.com', 'youtu.be'])
+import { MUSARI_HOST } from './home'
+
+const SUPPORTED_HOSTS = new Set([
+  'youtube.com',
+  'www.youtube.com',
+  'm.youtube.com',
+  'music.youtube.com',
+  'youtu.be',
+  MUSARI_HOST,
+])
 
 export function isSupportedUrl(value: string) {
   try {

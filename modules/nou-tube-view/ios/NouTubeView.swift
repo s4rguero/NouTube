@@ -4,7 +4,8 @@ import AVFoundation
 
 // Hosts YouTube itself; anything else is handed to the system browser, matching
 // the Android view's shouldOverrideUrlLoading.
-private let viewHostSuffixes = ["youtube.com", "youtu.be"]
+// musari.sarguero.com: servicio de música propio, se navega dentro de la app.
+private let viewHostSuffixes = ["youtube.com", "youtu.be", "musari.sarguero.com"]
 
 private func isInAppHost(_ host: String?) -> Bool {
   guard let host = host?.lowercased() else { return false }

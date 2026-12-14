@@ -2,6 +2,7 @@ import { ui$, updateUrl } from '@/states/ui'
 import { onReceiveAuthUrl } from './supabase/auth'
 import { settings$ } from '@/states/settings'
 import { debounce } from 'es-toolkit'
+import { getHomeFromUrl } from './home'
 import { expandShortUrl, isSupportedUrl, normalizeSupportedUrl } from './supported-url'
 import { removeTrackingParams } from './tracking-url'
 
@@ -53,6 +54,5 @@ export const setPageUrl = debounce(async function (url: string) {
     return
   }
   ui$.pageUrl.set(url)
-  const { host } = new URL(url)
-  settings$.home.set(host === 'music.youtube.com' ? 'yt-music' : 'yt')
+  settings$.home.set(getHomeFromUrl(url))
 }, 300)

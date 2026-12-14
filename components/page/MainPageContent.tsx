@@ -14,6 +14,7 @@ import { setPageUrl } from '@/lib/page'
 import { advanceQueue, trackQueuePlaying } from '@/lib/queue'
 import { getLastPlaying } from '@/lib/last-playing'
 import { normalizeUrl } from '@/lib/url'
+import { getHomeUrl } from '@/lib/home'
 import { showToast } from '@/lib/toast'
 import { clsx, isAndroid, isIos, isWeb, nIf } from '@/lib/utils'
 import type { WebviewTag } from 'electron'
@@ -661,7 +662,7 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
     // loading home first and letting the page restore itself loads twice, the
     // first time from 0.
     const lastPlaying = settings$.restoreOnStart.get() ? getLastPlaying() : undefined
-    const home = isYTMusic ? 'https://music.youtube.com' : 'https://m.youtube.com'
+    const home = getHomeUrl(settings$.home.peek())
     if (lastPlaying) {
       restored = true
       const url = normalizeUrl(lastPlaying.url)
@@ -1050,7 +1051,7 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
     }
     // The role only reaches the page on its next load (see scriptOnStart).
     nativeRef.current?.loadUrl(
-      settings$.isYTMusic.peek() ? 'https://music.youtube.com/' : 'https://m.youtube.com/',
+      getHomeUrl(settings$.home.peek()),
     )
   }, [splitWatchView])
 
