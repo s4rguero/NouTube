@@ -415,7 +415,7 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
       style={[animatedStyle, windowControlsPadding]}
       onLayout={(e) => ui$.headerHeight.set(e.nativeEvent.layout.height)}
       className={clsx(
-        'bg-zinc-100 dark:bg-zinc-800 flex-row justify-between px-2 py-1',
+        'bg-zinc-100 dark:bg-black flex-row justify-between px-2 py-1',
         isWeb && 'lg:w-14 lg:flex-none lg:flex-col lg:px-1 lg:py-2',
         isWeb &&
           autoHideSidebar &&

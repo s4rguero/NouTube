@@ -78,12 +78,12 @@ function RootLayoutContent() {
       <StatusBar style={isDark ? 'light' : 'dark'} />
       {nIf(
         !pictureInPicture,
-        <View className={isDark ? 'bg-zinc-800' : 'bg-zinc-100'} style={{ height: topInset, zIndex: 10 }} />,
+        <View className={isDark ? 'bg-black' : 'bg-zinc-100'} style={{ height: topInset, zIndex: 10 }} />,
       )}
       <Slot />
       {nIf(
         !pictureInPicture,
-        <View className={isDark ? 'bg-zinc-800' : 'bg-zinc-100'} style={{ height: insets.bottom }} />,
+        <View className={isDark ? 'bg-black' : 'bg-zinc-100'} style={{ height: insets.bottom }} />,
       )}
     </View>
   )
