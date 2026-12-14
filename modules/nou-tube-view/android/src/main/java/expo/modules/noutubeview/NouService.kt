@@ -93,7 +93,11 @@ class NouService : Service() {
   private var noisyReceiver: NoisyAudioReceiver? = null
   private var notificationDismissed = false
   private val NOTIFICATION_ID = 777
-  private val CHANNEL_ID = "noutube"
+  // A channel's importance cannot be changed once created, so raising it meant
+  // a new id. The old "noutube" channel was IMPORTANCE_LOW, which EMUI (and
+  // other skins) treat as a silent notification and keep off the lock screen.
+  private val CHANNEL_ID = "noutube_playback"
+  private val LEGACY_CHANNEL_ID = "noutube"
   private val FOREGROUND_REASSERT_INTERVAL_MS = 60_000L
 
   inner class NouBinder : Binder() {
@@ -322,6 +326,9 @@ class NouService : Service() {
       .setContentIntent(getContentIntent())
       .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
       .setOngoing(true)
+      // The notification is re-posted on every play/pause and track change;
+      // only the first post may alert (and the channel has no sound anyway).
+      .setOnlyAlertOnce(true)
 
     // The compact view takes action indices, not actions, so collecting them
     // while the buttons go in is what keeps play/pause centred no matter which
@@ -434,11 +441,23 @@ class NouService : Service() {
 
   private fun ensureNotificationManager() {
     if (notificationManager == null) {
-      val channel = NotificationChannel(CHANNEL_ID, "NoTube", NotificationManager.IMPORTANCE_LOW)
-      channel.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC)
-
       notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-      notificationManager?.createNotificationChannel(channel)
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        // IMPORTANCE_DEFAULT so the player is shown on the lock screen, with
+        // sound and vibration off so it still behaves like a silent one.
+        val channel = NotificationChannel(CHANNEL_ID, "Playback", NotificationManager.IMPORTANCE_DEFAULT)
+        channel.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC)
+        channel.setSound(null, null)
+        channel.enableVibration(false)
+        channel.setShowBadge(false)
+        notificationManager?.createNotificationChannel(channel)
+        try {
+          notificationManager?.deleteNotificationChannel(LEGACY_CHANNEL_ID)
+        } catch (e: Exception) {
+          // Still backing a foreground notification: it goes next time.
+          nouController.log("deleteNotificationChannel failed: ${e.message}")
+        }
+      }
     }
   }
 
