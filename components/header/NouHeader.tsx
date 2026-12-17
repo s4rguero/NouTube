@@ -23,7 +23,7 @@ import {
   HOME_LABELS,
   HOME_ORDER,
   HOME_SYSTEM_IMAGES,
-  isMusariUrl,
+  isOwnSiteUrl,
 } from '@/lib/home'
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { t } from 'i18next'
@@ -92,8 +92,8 @@ const TabFavicon: React.FC<{ tab: Tab; color: string }> = ({ tab, color }) => {
       name={
         tab.url.includes('music.youtube.com')
           ? 'library-music'
-          : isMusariUrl(tab.url)
-            ? HOME_ICONS.musari
+          : isOwnSiteUrl(tab.url)
+            ? HOME_ICONS[getHomeFromUrl(tab.url)]
             : 'smart-display'
       }
       size={18}

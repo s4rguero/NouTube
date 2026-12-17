@@ -95,7 +95,6 @@ interface Store extends SettingsSnapshot {
   lastYtDlpUpdate: number
   setLanguage: (language: SupportedI18nLanguage | null) => void
   isYTMusic: () => boolean
-  isMusari: () => boolean
 }
 
 const clampFraction = (value: unknown, fallback: number) =>
@@ -332,7 +331,6 @@ export const settings$ = observable<Store>({
   },
   home: 'yt',
   isYTMusic: (): boolean => settings$.home.get() === 'yt-music',
-  isMusari: (): boolean => settings$.home.get() === 'musari',
 
   autoHideHeader: false,
   autoHideSidebar: false,

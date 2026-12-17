@@ -1,5 +1,5 @@
 import { isWeb } from './utils'
-import { MUSARI_HOST } from './home'
+import { isOwnSiteUrl } from './home'
 
 export { removeTrackingParams } from './tracking-url'
 
@@ -17,8 +17,8 @@ export function normalizeUrl(url: string) {
       return watch.href
     }
   }
-  // Musari no es YouTube: su url se guarda tal cual.
-  if (newURL.host === MUSARI_HOST) {
+  // Los sitios propios (Musari, Estante) no son YouTube: su url se guarda tal cual.
+  if (isOwnSiteUrl(newURL.href)) {
     return newURL.href
   }
   if (!['m.youtube.com', 'music.youtube.com'].includes(newURL.host)) {

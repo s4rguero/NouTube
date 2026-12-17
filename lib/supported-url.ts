@@ -1,4 +1,4 @@
-import { MUSARI_HOST } from './home'
+import { isOwnSiteUrl } from './home'
 
 const SUPPORTED_HOSTS = new Set([
   'youtube.com',
@@ -6,13 +6,12 @@ const SUPPORTED_HOSTS = new Set([
   'm.youtube.com',
   'music.youtube.com',
   'youtu.be',
-  MUSARI_HOST,
 ])
 
 export function isSupportedUrl(value: string) {
   try {
     const url = new URL(value.replace('noutube://', 'https://'))
-    return ['http:', 'https:'].includes(url.protocol) && SUPPORTED_HOSTS.has(url.host)
+    return ['http:', 'https:'].includes(url.protocol) && (SUPPORTED_HOSTS.has(url.host) || isOwnSiteUrl(url.href))
   } catch {
     return false
   }
