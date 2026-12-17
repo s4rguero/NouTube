@@ -8,15 +8,16 @@ describe('home', () => {
         expect(getHomeFromUrl('https://m.youtube.com/watch?v=abc')).toBe('yt')
         expect(getHomeFromUrl('https://music.youtube.com/')).toBe('yt-music')
         expect(getHomeFromUrl('https://musari.sarguero.com/album/1')).toBe('musari')
-        expect(getHomeFromUrl('https://api.sarguero.com/estante')).toBe('estante')
-        expect(getHomeFromUrl('https://api.sarguero.com/estante/login')).toBe('estante')
+        expect(getHomeFromUrl('https://estante.sarguero.com/')).toBe('estante')
+        expect(getHomeFromUrl('https://estante.sarguero.com/login')).toBe('estante')
+        expect(getHomeFromUrl('https://estante.sarguero.com/reader')).toBe('estante')
         expect(getHomeFromUrl('no es una url')).toBe('yt')
     })
 
-    it('Estante solo cubre su ruta dentro de api.sarguero.com', () => {
-        expect(getHomeFromUrl('https://api.sarguero.com/otra-api')).toBe('yt')
-        expect(getHomeFromUrl('https://api.sarguero.com/estantes')).toBe('yt')
-        expect(isOwnSiteUrl('https://api.sarguero.com/otra-api')).toBe(false)
+    it('otros subdominios de sarguero.com no son sitios propios', () => {
+        expect(getHomeFromUrl('https://api.sarguero.com/estante')).toBe('yt')
+        expect(isOwnSiteUrl('https://api.sarguero.com/estante')).toBe(false)
+        expect(isOwnSiteUrl('https://sarguero.com/')).toBe(false)
     })
 
     it('recorre los cuatro sitios en orden', () => {
@@ -30,11 +31,11 @@ describe('home', () => {
         expect(getHomeUrl('yt')).toBe('https://m.youtube.com/')
         expect(getHomeUrl('yt', true)).toBe('https://www.youtube.com/')
         expect(getHomeUrl('musari')).toBe('https://musari.sarguero.com/')
-        expect(getHomeUrl('estante')).toBe('https://api.sarguero.com/estante')
+        expect(getHomeUrl('estante')).toBe('https://estante.sarguero.com/')
     })
 
     it('expone los hosts propios para el WebView nativo', () => {
-        expect(OWN_SITE_HOSTS).toEqual(['musari.sarguero.com', 'api.sarguero.com'])
+        expect(OWN_SITE_HOSTS).toEqual(['musari.sarguero.com', 'estante.sarguero.com'])
     })
 
     it('valida valores persistidos', () => {
@@ -45,9 +46,11 @@ describe('home', () => {
 
     it('no convierte las urls de los sitios propios en urls de YouTube', () => {
         expect(normalizeUrl('https://musari.sarguero.com/album/1')).toBe('https://musari.sarguero.com/album/1')
-        expect(normalizeUrl('https://api.sarguero.com/estante/libro/7')).toBe('https://api.sarguero.com/estante/libro/7')
+        expect(normalizeUrl('https://estante.sarguero.com/reader')).toBe(
+            'https://estante.sarguero.com/reader',
+        )
         expect(isSupportedUrl('https://musari.sarguero.com/')).toBe(true)
-        expect(isSupportedUrl('https://api.sarguero.com/estante')).toBe(true)
-        expect(isSupportedUrl('https://api.sarguero.com/otra-api')).toBe(false)
+        expect(isSupportedUrl('https://estante.sarguero.com/login')).toBe(true)
+        expect(isSupportedUrl('https://api.sarguero.com/estante')).toBe(false)
     })
 })

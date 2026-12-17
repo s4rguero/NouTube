@@ -87,9 +87,9 @@ val VIEW_HOSTS = arrayOf(
   "youtube.com",
   "youtu.be",
   // Sitios propios que se navegan dentro de la app (ver OWN_SITES en lib/home.ts):
-  // Musari (música) y Estante de lectura (api.sarguero.com/estante).
+  // Musari (música) y Estante de lectura.
   "musari.sarguero.com",
-  "api.sarguero.com"
+  "estante.sarguero.com"
 )
 
 // How the page reports a fullscreen entry, see FULLSCREEN_MODE_JS.

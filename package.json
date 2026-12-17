@@ -6,8 +6,8 @@
   "name": "noutube",
   "private": true,
   "main": "index.js",
-  "version": "0.7.18",
-  "versionCode": 98,
+  "version": "0.7.19",
+  "versionCode": 99,
   "buildNumber": "13",
   "iosVersion": "0.7.6",
   "scripts": {

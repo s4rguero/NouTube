@@ -6,22 +6,16 @@ export type Home = 'yt' | 'yt-music' | 'musari' | 'estante'
 
 export const YT_MUSIC_HOST = 'music.youtube.com'
 
-interface OwnSite {
-    host: string
-    // Prefijo de ruta cuando el sitio comparte host con otros servicios.
-    path: string
-}
-
 /** Sitios propios: se abren dentro de la app y sus urls no se tratan como de YouTube. */
 const OWN_SITES = {
-    musari: { host: 'musari.sarguero.com', path: '/' },
-    estante: { host: 'api.sarguero.com', path: '/estante' },
-} as const satisfies Record<string, OwnSite>
+    musari: 'musari.sarguero.com',
+    estante: 'estante.sarguero.com',
+} as const
 
 type OwnHome = keyof typeof OWN_SITES
 
 /** Hosts que el WebView abre dentro de la app (ver VIEW_HOSTS en NouTubeView.kt). */
-export const OWN_SITE_HOSTS: readonly string[] = [...new Set(Object.values(OWN_SITES).map((site) => site.host))]
+export const OWN_SITE_HOSTS: readonly string[] = Object.values(OWN_SITES)
 
 // Orden en el que el botón de cambio recorre los sitios.
 export const HOME_ORDER: Home[] = ['yt', 'yt-music', 'musari', 'estante']
@@ -51,15 +45,8 @@ export function isHome(value: unknown): value is Home {
     return HOME_ORDER.includes(value as Home)
 }
 
-function matchesPath(pathname: string, prefix: string) {
-    return prefix === '/' || pathname === prefix || pathname.startsWith(`${prefix}/`)
-}
-
 function getOwnHome(url: URL): OwnHome | undefined {
-    return (Object.keys(OWN_SITES) as OwnHome[]).find((home) => {
-        const site = OWN_SITES[home]
-        return url.host === site.host && matchesPath(url.pathname, site.path)
-    })
+    return (Object.keys(OWN_SITES) as OwnHome[]).find((home) => url.host === OWN_SITES[home])
 }
 
 export function getHomeFromUrl(url: string): Home {
@@ -89,10 +76,8 @@ export function getHomeUrl(home: Home, web = false) {
         case 'yt-music':
             return `https://${YT_MUSIC_HOST}/`
         case 'musari':
-        case 'estante': {
-            const site = OWN_SITES[home]
-            return `https://${site.host}${site.path}`
-        }
+        case 'estante':
+            return `https://${OWN_SITES[home]}/`
         default:
             return web ? 'https://www.youtube.com/' : 'https://m.youtube.com/'
     }
