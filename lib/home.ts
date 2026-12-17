@@ -23,8 +23,8 @@ export const HOME_ORDER: Home[] = ['yt', 'yt-music', 'musari', 'estante']
 export const HOME_LABELS: Record<Home, string> = {
     yt: 'YouTube',
     'yt-music': 'YouTube Music',
-    musari: 'Musari',
-    estante: 'Estante',
+    musari: 'MuSari',
+    estante: 'Estante de lectura',
 }
 
 export const HOME_ICONS = {
