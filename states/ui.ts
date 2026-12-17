@@ -87,7 +87,8 @@ export const ui$ = observable<Store>({
 
   // header
   headerHeight: 0,
-  headerShown: true,
+  // Starts hidden when the user left it hidden with a double tap last time.
+  headerShown: !(isAndroid && settings$.doubleTapToToggleHeader.get() && settings$.headerHiddenByDoubleTap.get()),
 
   pictureInPicture: false,
 

@@ -737,7 +737,9 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
         case 'header-double-tap':
           if (!isForeground) break
           if (isAndroid && doubleTapToToggleHeader) {
-            ui$.headerShown.set(!ui$.headerShown.get())
+            const shown = !ui$.headerShown.get()
+            ui$.headerShown.set(shown)
+            settings$.headerHiddenByDoubleTap.set(!shown)
           }
           break
         case 'translate-block':

@@ -93,6 +93,9 @@ interface Store extends SettingsSnapshot {
   downloadUseCookies: boolean
   downloadPresets: DownloadPreset[]
   lastYtDlpUpdate: number
+  // Whether the toolbar was left hidden with a double tap, so the next launch
+  // starts the same way. Device-only: it is not part of the synced snapshot.
+  headerHiddenByDoubleTap: boolean
   setLanguage: (language: SupportedI18nLanguage | null) => void
   isYTMusic: () => boolean
 }
@@ -400,6 +403,7 @@ export const settings$ = observable<Store>({
   downloadUseCookies: false,
   downloadPresets: [],
   lastYtDlpUpdate: 0,
+  headerHiddenByDoubleTap: false,
 })
 
 syncObservable(settings$, {
@@ -407,7 +411,13 @@ syncObservable(settings$, {
     name: 'settings',
     plugin: ObservablePersistMMKV,
     transform: {
-      load: (data: Store) => normalizeSettings(data),
+      load: (data: Store) => {
+        const settings = normalizeSettings(data)
+        if (settings && typeof settings.headerHiddenByDoubleTap !== 'boolean') {
+          settings.headerHiddenByDoubleTap = false
+        }
+        return settings
+      },
     },
   },
 })
